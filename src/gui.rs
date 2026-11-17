@@ -20,6 +20,8 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use zeroize::Zeroizing;
 
 mod about_ui;
+#[cfg(feature = "renderer-wgpu")]
+mod backdrop;
 mod mcp_ui;
 mod skills_ui;
 #[cfg(test)]
@@ -854,6 +856,8 @@ impl LauncherApp {
         let macos_window = crate::macos_window::Window::new(creation)?;
         install_fonts(&creation.egui_ctx);
         configure_style(&creation.egui_ctx);
+        #[cfg(feature = "renderer-wgpu")]
+        backdrop::initialize(&creation.egui_ctx, creation.wgpu_render_state.as_ref());
         let assets = GuiAssets::load(&creation.egui_ctx);
         let (preferences, key, warning) = match gui_settings::load() {
             Ok((preferences, key)) => (preferences, key, None),
@@ -3051,6 +3055,16 @@ impl LauncherApp {
                     );
                     self.status_is_warning = true;
                 } else if success {
+                    #[cfg(target_os = "macos")]
+                    match target {
+                        ClientTarget::CodexCli => {
+                            crate::platform::confirm_terminal_client_installation("codex")
+                        }
+                        ClientTarget::ClaudeCode => {
+                            crate::platform::confirm_terminal_client_installation("claude")
+                        }
+                        _ => {}
+                    }
                     self.installed_clients = ClientInstallations::detect();
                     if self.client_is_installed(target) {
                         if self.client_selected && target == self.selected {
@@ -3379,6 +3393,8 @@ impl eframe::App for LauncherApp {
             content_rect.min + Vec2::new(0.0, layout::CONTENT_BACKGROUND_MARGIN_TOP),
             content_rect.max - Vec2::new(0.0, layout::CONTENT_BACKGROUND_MARGIN_BOTTOM),
         );
+        #[cfg(feature = "renderer-wgpu")]
+        let backdrop_start = backdrop::shape_count(ui);
         paint_content_background(
             ui,
             background_rect,
@@ -3474,6 +3490,44 @@ impl eframe::App for LauncherApp {
             ),
             Vec2::new(content_inner.width(), layout::INPUT_ROW_HEIGHT),
         );
+
+        // Keep each branch green for a running client connected to the gateway,
+        // regardless of whether its saved endpoint and key match the current inputs.
+        let active_branches = ClientTarget::ALL
+            .map(|target| self.client_is_running(target) && self.client_is_attached(target));
+        paint_input_connection_flow(
+            ui,
+            first_input_rect,
+            second_input_rect,
+            active_branches.iter().any(|active| *active),
+        );
+        // 区块 1 与区块 2 之间：GUI 绘制与 cascade-flow.svg 相同的级联曲线。
+        let cascade_flow_rect = Rect::from_center_size(
+            egui::pos2(
+                content_inner.center().x,
+                second_input_rect.bottom() + layout::CASCADE_FLOW_HEIGHT / 2.0,
+            ),
+            Vec2::new(layout::CASCADE_FLOW_WIDTH, layout::CASCADE_FLOW_HEIGHT),
+        );
+        // 保留原 SVG 文件及校验；旧版四支线无条件动画入口停用：
+        // paint_cascade_flow(ui, cascade_flow_rect);
+
+        // 区块 2-1：客户端卡片面板。
+        let client_panel_rect = Rect::from_min_size(
+            egui::pos2(
+                content_inner.left(),
+                cascade_flow_rect.bottom() + layout::BLOCKS_VERTICAL_GAP,
+            ),
+            Vec2::new(content_inner.width(), layout::CLIENT_CARDS_BLOCK_HEIGHT),
+        );
+        let connected_flow_rect = Rect::from_min_max(
+            cascade_flow_rect.min,
+            egui::pos2(cascade_flow_rect.right(), client_panel_rect.top()),
+        );
+        paint_cascade_flow(ui, connected_flow_rect, client_panel_rect, active_branches);
+        // Capture only the picture and moving connections, before any foreground controls.
+        #[cfg(feature = "renderer-wgpu")]
+        backdrop::prepare_frame(ui, backdrop_start, self.assets.background.id());
 
         // 编辑只保存输入；点击“启动 • 连接”或“重启 • 连接”才更新客户端使用的网关。
         // 执行期间只禁用对应操作按钮；输入和其他操作保持可用。
@@ -3592,46 +3646,12 @@ impl eframe::App for LauncherApp {
             ui.ctx().request_repaint_after(INPUT_AUTOSAVE_DELAY);
         }
         self.maybe_autosave_preferences();
-        // Keep each branch green for a running client connected to the gateway,
-        // regardless of whether its saved endpoint and key match the current inputs.
-        let active_branches = ClientTarget::ALL
-            .map(|target| self.client_is_running(target) && self.client_is_attached(target));
-        paint_input_connection_flow(
-            ui,
-            first_input_rect,
-            second_input_rect,
-            active_branches.iter().any(|active| *active),
-        );
         if conversion_clicked {
             self.toggle_protocol_conversion();
         } else if models_clicked {
             self.start_gateway_test(true);
         }
 
-        // 区块 1 与区块 2 之间：GUI 绘制与 cascade-flow.svg 相同的级联曲线。
-        let cascade_flow_rect = Rect::from_center_size(
-            egui::pos2(
-                content_inner.center().x,
-                second_input_rect.bottom() + layout::CASCADE_FLOW_HEIGHT / 2.0,
-            ),
-            Vec2::new(layout::CASCADE_FLOW_WIDTH, layout::CASCADE_FLOW_HEIGHT),
-        );
-        // 保留原 SVG 文件及校验；旧版四支线无条件动画入口停用：
-        // paint_cascade_flow(ui, cascade_flow_rect);
-
-        // 区块 2-1：客户端卡片面板。
-        let client_panel_rect = Rect::from_min_size(
-            egui::pos2(
-                content_inner.left(),
-                cascade_flow_rect.bottom() + layout::BLOCKS_VERTICAL_GAP,
-            ),
-            Vec2::new(content_inner.width(), layout::CLIENT_CARDS_BLOCK_HEIGHT),
-        );
-        let connected_flow_rect = Rect::from_min_max(
-            cascade_flow_rect.min,
-            egui::pos2(cascade_flow_rect.right(), client_panel_rect.top()),
-        );
-        paint_cascade_flow(ui, connected_flow_rect, client_panel_rect, active_branches);
         render_client_selector_at(ui, client_panel_rect, self);
 
         // 区块 2-2：模型列表来源与右对齐的启动按钮。
@@ -3857,13 +3877,9 @@ fn render_log_window(
                 );
                 let mut log_layouter = |ui: &egui::Ui,
                                         text: &dyn egui::TextBuffer,
-                                        wrap_width: f32| {
+                                        _wrap_width: f32| {
                     let mut job = egui::text::LayoutJob::default();
-                    job.wrap.max_width = if matches!(view, LogView::Model) {
-                        f32::INFINITY
-                    } else {
-                        wrap_width
-                    };
+                    job.wrap.max_width = f32::INFINITY;
                     let mut append_piece = |piece: &str, color: Color32| {
                         let mut format = egui::text::TextFormat::simple(log_font.clone(), color);
                         format.line_height = Some(layout::LOG_CONTENT_LINE_HEIGHT);
@@ -3928,27 +3944,20 @@ fn render_log_window(
                     }
                     ui.fonts_mut(|fonts| fonts.layout_job(job))
                 };
-                let desired_log_width = if matches!(view, LogView::Runtime) {
-                    // Runtime sections are meant to be readable as prose and
-                    // therefore wrap long lines back into the viewport.
-                    viewport.x
-                } else {
-                    // Model records stay one physical line. Size the editor to
-                    // the longest actual record so a horizontal scrollbar is
-                    // shown only when one is genuinely wider than the viewport.
-                    let longest_line_width = ui.fonts_mut(|fonts| {
-                        selectable_log
-                            .lines()
-                            .map(|line| {
-                                fonts
-                                    .layout_no_wrap(line.to_owned(), log_font.clone(), text_color)
-                                    .size()
-                                    .x
-                            })
-                            .fold(0.0, f32::max)
-                    });
-                    longest_line_width.max(viewport.x)
-                };
+                // Both log views keep each recorded line intact. The enclosing
+                // two-axis ScrollArea provides horizontal scrolling when needed.
+                let longest_line_width = ui.fonts_mut(|fonts| {
+                    selectable_log
+                        .lines()
+                        .map(|line| {
+                            fonts
+                                .layout_no_wrap(line.to_owned(), log_font.clone(), text_color)
+                                .size()
+                                .x
+                        })
+                        .fold(0.0, f32::max)
+                });
+                let desired_log_width = longest_line_width.max(viewport.x);
                 let mut text_edit = egui::TextEdit::multiline(&mut selectable_log)
                     .font(log_font.clone())
                     .text_color(text_color)
@@ -3957,9 +3966,7 @@ fn render_log_window(
                     .desired_rows(row_count)
                     .desired_width(desired_log_width)
                     .frame(egui::Frame::NONE);
-                if matches!(view, LogView::Model) {
-                    text_edit = text_edit.layouter(&mut log_layouter);
-                }
+                text_edit = text_edit.layouter(&mut log_layouter);
                 let id = ui.id().with("selectable-log-text");
                 let output = text_edit.id(id).show(ui);
                 let response = text_menu::attach_read_only(ui, output, selectable_log);
@@ -4924,6 +4931,24 @@ fn traffic_dot_at(
     response.clicked()
 }
 
+// The fallback also keeps the optional OpenGL renderer usable without GPU blur.
+fn paint_glass_surface(
+    ui: &egui::Ui,
+    rect: Rect,
+    radius: impl Into<egui::CornerRadius>,
+    tint: Color32,
+    fallback: Color32,
+) {
+    let radius = radius.into();
+    #[cfg(feature = "renderer-wgpu")]
+    if backdrop::paint_surface(ui, rect, radius, tint) {
+        return;
+    }
+    #[cfg(not(feature = "renderer-wgpu"))]
+    let _ = tint;
+    ui.painter().rect_filled(rect, radius, fallback);
+}
+
 #[allow(clippy::too_many_arguments)]
 fn render_input_row_at(
     ui: &mut egui::Ui,
@@ -4956,9 +4981,11 @@ fn render_input_row_at(
         ),
     );
 
-    ui.painter().rect_filled(
+    paint_glass_surface(
+        ui,
         input_rect,
         layout::INPUT_CORNER_RADIUS,
+        Color32::from_black_alpha(99),
         input_surface_bg_color(),
     );
     let leading_rect = Rect::from_center_size(
@@ -5553,6 +5580,14 @@ fn render_client_selector_at(ui: &mut egui::Ui, panel_rect: Rect, app: &mut Laun
     let cards_rect = panel_rect.shrink(layout::CLIENT_PANEL_PADDING);
     let painter = ui.painter();
 
+    paint_glass_surface(
+        ui,
+        panel_rect,
+        layout::CLIENT_PANEL_CORNER_RADIUS,
+        Color32::from_white_alpha(13),
+        secondary_surface_bg_color(),
+    );
+
     if app.client_selected {
         // 选中卡片对应位置在区块 2-1 底部显示绿色滑块。
         let selected_index = ClientTarget::ALL
@@ -5579,45 +5614,7 @@ fn render_client_selector_at(ui: &mut egui::Ui, panel_rect: Rect, app: &mut Laun
             ),
         );
 
-        // 使用三个裁剪区域绘制同一个圆角面板，中间区域由绿色滑块填充。
-        painter
-            .with_clip_rect(Rect::from_min_max(
-                panel_rect.min,
-                egui::pos2(panel_rect.right(), notch_rect.top()),
-            ))
-            .rect_filled(
-                panel_rect,
-                layout::CLIENT_PANEL_CORNER_RADIUS,
-                secondary_surface_bg_color(),
-            );
-        painter
-            .with_clip_rect(Rect::from_min_max(
-                egui::pos2(panel_rect.left(), notch_rect.top()),
-                egui::pos2(notch_rect.left(), panel_rect.bottom()),
-            ))
-            .rect_filled(
-                panel_rect,
-                layout::CLIENT_PANEL_CORNER_RADIUS,
-                secondary_surface_bg_color(),
-            );
-        painter
-            .with_clip_rect(Rect::from_min_max(
-                egui::pos2(notch_rect.right(), notch_rect.top()),
-                panel_rect.max,
-            ))
-            .rect_filled(
-                panel_rect,
-                layout::CLIENT_PANEL_CORNER_RADIUS,
-                secondary_surface_bg_color(),
-            );
         painter.rect_filled(notch_rect, 0.0, Color32::from_rgb(0, 221, 112));
-    } else {
-        // 启动器刚打开时不默认选中任何客户端，也不绘制底部缺口。
-        painter.rect_filled(
-            panel_rect,
-            layout::CLIENT_PANEL_CORNER_RADIUS,
-            secondary_surface_bg_color(),
-        );
     }
 
     let card_y = cards_rect.center().y;
@@ -9640,9 +9637,10 @@ mod tests {
             install_fonts(&ctx);
             configure_style(&ctx);
             let screen = Rect::from_min_size(egui::Pos2::ZERO, size);
-            let log =
-                "A long log line that must wrap inside the viewport without widening the window. "
-                    .repeat(60);
+            let log = format!(
+                "{}\nsecond physical line",
+                "A long log line that stays on one row without widening the window. ".repeat(60)
+            );
             let mut time = 0.0;
             let mut frame = |events| {
                 time += 0.25;
@@ -9679,6 +9677,15 @@ mod tests {
                     })
                     .expect("log surface background")
             };
+            assert!(
+                output.shapes.iter().any(|shape| match &shape.shape {
+                    egui::Shape::Text(text) if text.galley.text() == log => {
+                        text.galley.rows.len() == 2
+                    }
+                    _ => false,
+                }),
+                "runtime log should preserve its two physical lines without wrapping"
+            );
             let header = surface(layout::LOG_HEADER_BG);
             let content = surface(layout::LOG_CONTENT_BG);
             assert_eq!(header.bottom(), content.top());

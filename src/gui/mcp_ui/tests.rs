@@ -87,7 +87,7 @@ fn sample() -> State {
 }
 
 fn codex_builtin_node_repl() -> mcp::Server {
-    let config = serde_json::json!({"command": r"C:\Users\test\AppData\Local\OpenAI\Codex\runtimes\cua_node\runtime-v1\bin\node_repl.exe", "args": []});
+    let config = serde_json::json!({"command": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl", "args": []});
     serde_json::from_value(serde_json::json!({
         "id": "builtin-node-repl",
         "name": "node_repl",

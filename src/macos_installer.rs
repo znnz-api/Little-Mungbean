@@ -87,14 +87,6 @@ pub async fn install(target: ClientTarget) -> Result<()> {
             }
         }
     }
-    let command = if target == ClientTarget::CodexCli {
-        "codex"
-    } else {
-        "claude"
-    };
-    if platform::find_executable(command).is_none() {
-        bail!("Installation finished, but the executable was not found")
-    }
     println!(
         "{} • {}",
         i18n::tr("安装完成", "Installation complete"),
@@ -123,6 +115,11 @@ async fn install_npm_client(target: ClientTarget, package: &str) -> Result<()> {
     };
     let home = directories::UserDirs::new().context("Unable to locate user home")?;
     let prefix = home.home_dir().join(".local");
+    let command = match target {
+        ClientTarget::CodexCli => "codex",
+        ClientTarget::ClaudeCode => "claude",
+        _ => bail!("Unsupported npm client target"),
+    };
     let mut errors = Vec::new();
     for (label, registry, install_timeout) in [
         (
@@ -147,9 +144,18 @@ async fn install_npm_client(target: ClientTarget, package: &str) -> Result<()> {
             i18n::tr("来源", "source")
         );
         match run_npm_install(&runtime, &prefix, package, registry, install_timeout).await {
-            Ok(()) => {
+            Ok(()) if npm_global_executable_exists(&prefix, command) => {
                 configure_terminal_path(&runtime)?;
                 return Ok(());
+            }
+            Ok(()) => {
+                let error = format!(
+                    "npm install completed, but {} was not created in {}",
+                    prefix.join("bin").join(command).display(),
+                    prefix.display()
+                );
+                println!("{label}: {error}");
+                errors.push(format!("{label}: {error}"));
             }
             Err(error) => {
                 println!(
@@ -162,6 +168,16 @@ async fn install_npm_client(target: ClientTarget, package: &str) -> Result<()> {
         }
     }
     bail!("{} 安装失败：{}", target.title(), errors.join("；"))
+}
+
+fn npm_global_executable_exists(prefix: &Path, command: &str) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+
+    prefix
+        .join("bin")
+        .join(command)
+        .metadata()
+        .is_ok_and(|metadata| metadata.is_file() && metadata.permissions().mode() & 0o111 != 0)
 }
 
 fn configure_terminal_path_for_runtime() -> Result<()> {
@@ -602,6 +618,27 @@ mod tests {
             select_node_lts(&unsupported, "x64").is_none(),
             "A pkg entry does not promise a tarball"
         );
+    }
+
+    #[test]
+    fn npm_global_executable_check_requires_an_executable_in_the_prefix() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let prefix = std::env::temp_dir().join(format!(
+            "little-mungbean-npm-prefix-test-{}",
+            rand::random::<u64>()
+        ));
+        let bin = prefix.join("bin");
+        fs::create_dir_all(&bin).unwrap();
+        let claude = bin.join("claude");
+
+        assert!(!npm_global_executable_exists(&prefix, "claude"));
+        fs::write(&claude, "#!/bin/sh\nexit 0\n").unwrap();
+        assert!(!npm_global_executable_exists(&prefix, "claude"));
+        fs::set_permissions(&claude, fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(npm_global_executable_exists(&prefix, "claude"));
+
+        fs::remove_dir_all(prefix).unwrap();
     }
 
     #[test]

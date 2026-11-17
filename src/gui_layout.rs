@@ -65,10 +65,10 @@ pub const WINDOW_BACKGROUND: [u8; 4] = [48, 48, 48, 255];
 // ---------------------------------------------------------------------------
 
 // 区块 1 输入框和右侧操作按钮背景，对应 CSS：rgb(0 0 0 / 33%)。
-pub const INPUT_SURFACE_BG_RED: u8 = 30;
-pub const INPUT_SURFACE_BG_GREEN: u8 = 30;
-pub const INPUT_SURFACE_BG_BLUE: u8 = 30;
-pub const INPUT_SURFACE_BG_ALPHA: u8 = 255;
+pub const INPUT_SURFACE_BG_RED: u8 = 27;
+pub const INPUT_SURFACE_BG_GREEN: u8 = 27;
+pub const INPUT_SURFACE_BG_BLUE: u8 = 27;
+pub const INPUT_SURFACE_BG_ALPHA: u8 = 230;
 
 // 区块 2 客户端总面板、模型列表选框和状态栏日志按钮背景、“安装客户端”与“启动/重启 • 连接”禁用背景色，对应 CSS：rgb(255 255 255 / 5%)。
 pub const SECONDARY_SURFACE_BG_RED: u8 = 61;

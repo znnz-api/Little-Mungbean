@@ -221,6 +221,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "backdrop-blur-core"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fdec1b0b1009dfda7e74b88c4777fc2c5129d52f295ead84f1ca0ff34dc9ff70"
+dependencies = [
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "backdrop-blur-wgpu"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3391abe98e2afcf9de08e86953f5436b698166cb1f5f3131d8719d3ce1660470"
+dependencies = [
+ "backdrop-blur-core",
+ "bytemuck",
+ "wgpu",
+]
+
+[[package]]
 name = "base64"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2213,6 +2233,8 @@ version = "1.2.0"
 dependencies = [
  "anyhow",
  "arboard",
+ "backdrop-blur-core",
+ "backdrop-blur-wgpu",
  "base64",
  "block2 0.6.2",
  "bytes",

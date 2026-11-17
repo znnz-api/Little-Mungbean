@@ -110,7 +110,7 @@ fn is_codex_node_repl_command(command: &str) -> bool {
     {
         return false;
     }
-    [
+    let managed_runtime = [
         (
             "/appdata/local/openai/codex/runtimes/cua_node/",
             "node_repl.exe",
@@ -130,7 +130,26 @@ fn is_codex_node_repl_command(command: &str) -> bool {
             let parts: Vec<_> = suffix.split('/').collect();
             parts.len() == 3 && !parts[0].is_empty() && parts[1] == "bin" && parts[2] == *executable
         })
-    })
+    });
+
+    #[cfg(target_os = "macos")]
+    let bundled_macos_runtime = {
+        let components: Vec<_> = normalized.split('/').collect();
+        components.len() >= 6 && {
+            let suffix = &components[components.len() - 6..];
+            let app_bundle = suffix[0];
+            matches!(app_bundle, "codex.app" | "chatgpt.app")
+                && suffix[1] == "contents"
+                && suffix[2] == "resources"
+                && suffix[3] == "cua_node"
+                && suffix[4] == "bin"
+                && suffix[5] == "node_repl"
+        }
+    };
+    #[cfg(not(target_os = "macos"))]
+    let bundled_macos_runtime = false;
+
+    managed_runtime || bundled_macos_runtime
 }
 
 #[derive(Clone, Default, Serialize, Deserialize)]
@@ -1223,12 +1242,27 @@ mod tests {
         ] {
             assert!(is_codex_node_repl_command(command), "{command}");
         }
+        #[cfg(target_os = "macos")]
+        for command in [
+            "/Applications/Codex.app/Contents/Resources/cua_node/bin/node_repl",
+            "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl",
+        ] {
+            assert!(is_codex_node_repl_command(command), "{command}");
+        }
         for command in [
             "node_repl.exe",
             r"C:\Tools\node_repl.exe",
             r"C:\Users\test\AppData\Local\OpenAI\Codex\runtimes\cua_node\runtime\bin\other.exe",
             r"C:\Users\test\AppData\Local\OpenAI\Codex\runtimes\cua_node\runtime\..\custom\bin\node_repl.exe",
             "relative/AppData/Local/OpenAI/Codex/runtimes/cua_node/runtime/bin/node_repl.exe",
+        ] {
+            assert!(!is_codex_node_repl_command(command), "{command}");
+        }
+        #[cfg(target_os = "macos")]
+        for command in [
+            "/Applications/Other.app/Contents/Resources/cua_node/bin/node_repl",
+            "/Applications/Codex.app/Contents/Resources/cua_node/bin/other",
+            "/Applications/Codex.app/Contents/Resources/cua_node/../bin/node_repl",
         ] {
             assert!(!is_codex_node_repl_command(command), "{command}");
         }

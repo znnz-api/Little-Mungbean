@@ -420,38 +420,110 @@ fn cli_executable_candidate(path: &Path, name: &str) -> bool {
             .is_ok_and(|p| outer_app_bundle(&p).is_none())
 }
 
+struct TerminalClientScan {
+    checked: Instant,
+    pending: bool,
+    executable: Option<PathBuf>,
+}
+
+impl TerminalClientScan {
+    fn installed(&self, command: &str) -> bool {
+        self.executable
+            .as_ref()
+            .is_some_and(|path| cli_executable_candidate(path, command))
+    }
+
+    fn finish(&mut self, started: Instant, executable: Option<PathBuf>) {
+        // An install can confirm a new executable while an older scan is still
+        // running. That older result must not overwrite the confirmed install.
+        if self.pending && self.checked == started {
+            self.checked = Instant::now();
+            self.pending = false;
+            self.executable = executable;
+        }
+    }
+}
+
+type TerminalClientScans = std::collections::HashMap<String, TerminalClientScan>;
+
+fn terminal_client_scans() -> &'static Mutex<TerminalClientScans> {
+    static SCANS: OnceLock<Mutex<TerminalClientScans>> = OnceLock::new();
+    SCANS.get_or_init(|| Mutex::new(std::collections::HashMap::new()))
+}
+
+pub fn confirm_terminal_client_installation(command: &str) {
+    let installed_path =
+        directories::UserDirs::new().map(|home| home.home_dir().join(".local/bin").join(command));
+    let candidates = installed_path.into_iter().chain(
+        executable_search_dirs()
+            .into_iter()
+            .map(|dir| dir.join(command)),
+    );
+    if let Ok(mut entries) = terminal_client_scans().lock() {
+        confirm_terminal_client_installation_in(&mut entries, command, candidates);
+    }
+}
+
+fn confirm_terminal_client_installation_in(
+    entries: &mut TerminalClientScans,
+    command: &str,
+    candidates: impl IntoIterator<Item = PathBuf>,
+) {
+    if !matches!(command, "codex" | "claude") {
+        return;
+    }
+    // The successful installer has already verified the client. Seed the GUI's
+    // cache without waiting for another asynchronous --version probe.
+    if let Some(executable) = candidates
+        .into_iter()
+        .find(|path| cli_executable_candidate(path, command))
+    {
+        entries.insert(
+            command.to_owned(),
+            TerminalClientScan {
+                checked: Instant::now(),
+                pending: false,
+                executable: Some(executable),
+            },
+        );
+    }
+}
+
 pub fn terminal_client_installed(command: &str) -> bool {
     if !matches!(command, "codex" | "claude") {
         return false;
     }
     // GUI polling must not wait on a slow/broken CLI's --version command.
     // Launch/install paths use find_executable directly for a fresh answer.
-    type Scan = (Instant, bool, Option<PathBuf>);
-    static SCANS: OnceLock<Mutex<std::collections::HashMap<String, Scan>>> = OnceLock::new();
-    let scans = SCANS.get_or_init(|| Mutex::new(std::collections::HashMap::new()));
+    let scans = terminal_client_scans();
     let Ok(mut entries) = scans.lock() else {
         return false;
     };
     let entry = entries
         .entry(command.to_owned())
-        .or_insert_with(|| (Instant::now() - Duration::from_secs(3), false, None));
-    let installed = entry
-        .2
-        .as_ref()
-        .is_some_and(|path| cli_executable_candidate(path, command));
-    if !entry.1 && entry.0.elapsed() >= Duration::from_secs(3) {
-        entry.1 = true;
+        .or_insert_with(|| TerminalClientScan {
+            checked: Instant::now() - Duration::from_secs(3),
+            pending: false,
+            executable: None,
+        });
+    let installed = entry.installed(command);
+    if !entry.pending && entry.checked.elapsed() >= Duration::from_secs(3) {
+        let started = Instant::now();
+        entry.checked = started;
+        entry.pending = true;
         let name = command.to_owned();
         let spawned = std::thread::Builder::new()
             .name(format!("cli-detect-{name}"))
             .spawn(move || {
                 let executable = find_executable(&name);
-                if let Ok(mut entries) = scans.lock() {
-                    entries.insert(name, (Instant::now(), false, executable));
+                if let Ok(mut entries) = scans.lock()
+                    && let Some(entry) = entries.get_mut(&name)
+                {
+                    entry.finish(started, executable);
                 }
             });
         if spawned.is_err() {
-            entry.1 = false;
+            entry.pending = false;
         }
     }
     installed
@@ -2318,6 +2390,58 @@ mod tests {
             Duration::from_millis(100)
         ));
         assert!(started.elapsed() < Duration::from_secs(2));
+    }
+
+    #[test]
+    fn successful_cli_installation_replaces_stale_detection_for_both_clients() {
+        let fixture = Fixture::new();
+        let mut scans = TerminalClientScans::new();
+        for name in ["codex", "claude"] {
+            let started = Instant::now() - Duration::from_secs(1);
+            scans.insert(
+                name.to_owned(),
+                TerminalClientScan {
+                    checked: started,
+                    pending: true,
+                    executable: None,
+                },
+            );
+            assert!(!scans[name].installed(name));
+            let executable = fixture.executable(&format!("bin/{name}"));
+            confirm_terminal_client_installation_in(&mut scans, name, [executable.clone()]);
+            assert!(scans[name].installed(name));
+
+            // A scan begun before npm finished can still report no client.
+            scans.get_mut(name).unwrap().finish(started, None);
+            assert!(scans[name].installed(name));
+            assert!(!scans[name].pending);
+
+            // A subsequent scan is still allowed to report an uninstall.
+            let scan = scans.get_mut(name).unwrap();
+            scan.checked = Instant::now();
+            scan.pending = true;
+            scan.finish(scan.checked, None);
+            assert!(!scans[name].installed(name));
+            confirm_terminal_client_installation_in(&mut scans, name, [executable.clone()]);
+            assert!(scans[name].installed(name));
+            fs::remove_file(executable).unwrap();
+            assert!(!scans[name].installed(name));
+        }
+    }
+
+    #[test]
+    fn installation_confirmation_ignores_missing_and_desktop_private_executables() {
+        let fixture = Fixture::new();
+        let mut scans = TerminalClientScans::new();
+        for name in ["codex", "claude"] {
+            let private = fixture.executable(&format!("Client.app/Contents/MacOS/{name}"));
+            confirm_terminal_client_installation_in(
+                &mut scans,
+                name,
+                [fixture.0.join("missing"), private],
+            );
+            assert!(!scans.contains_key(name));
+        }
     }
 
     #[test]

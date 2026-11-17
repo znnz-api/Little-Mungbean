@@ -15,9 +15,11 @@ path = "src/main.rs"
 [features]
 default = ["renderer-wgpu"]
 renderer-glow = ["eframe/glow"]
-renderer-wgpu = ["eframe/wgpu"]
+renderer-wgpu = ["eframe/wgpu", "dep:backdrop-blur-core", "dep:backdrop-blur-wgpu"]
 
 [dependencies]
+backdrop-blur-core = { version = "=0.2.0", optional = true }
+backdrop-blur-wgpu = { version = "=0.2.0", optional = true }
 base64 = "0.22"
 anyhow = "1"
 arboard = { version = "3.6.1", default-features = false }

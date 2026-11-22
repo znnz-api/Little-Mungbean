@@ -2,30 +2,29 @@
 
 > [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html) • English • [中文](README_ZH.md)
 
-Little Mungbean • A free, open-source, simple, lightweight AI gateway manager that lets Codex and Claude clients share a switchable, observable local gateway with multi-provider management, local protocol conversion, model injection, MCP Server and Skills management, and usage statistics...
+Little Mungbean (小绿豆) • A free, open-source, simple and lightweight AI gateway manager. It enables Codex and Claude clients to share a switchable, observable local gateway. Features include multi-AI provider management, model injection/mapping, local protocol conversion, MCP Server and Skills installation & management, usage statistics, query and more...
 
 ![Little-Mungbean](imgs/Little-Mungbean-en/png/12345678.png)
 
 ## Features
 
-- 🚀 **One-click client installation** • Install Codex CLI, Codex Desktop, Claude Code, and Claude Desktop with one click.
-- 💡 **Real-time status detection** • Automatically detect whether Agent clients are installed, running, and connected to the gateway.
-- 🛡️ **Secure configuration storage** • API keys are encrypted locally, and the gateway listens only on the local loopback address.
-- 🔀 **Multiple providers** • Save multiple provider endpoints and API keys, rename providers, drag to reorder them, and switch between them quickly.
-- 🔄 **Provider switching** • After changing a provider endpoint or API key, click **Restart • Connect** to restart the selected Agent client and reload its configuration.
-- 🔐 **Account mode switching** • Switch between local gateway mode and the Agent client's official account mode without signing out. Original settings are restored automatically.
-- 🔌 **Independent client connections** • Manage installation, running and connection status, and gateway routes separately for all four Agent clients.
-- 📊 **Provider usage statistics** • Track request counts and token usage separately for each provider.
-- 📥 **Gateway model management** • Fetch model lists from providers and hide outdated or rarely used models for each provider.
-- 🗂️ **Model injection** • Choose **Default model list** or **Gateway model list** independently for each Agent client, adding provider models to the client's model list for easy selection.
-- 🧩 **Local protocol conversion** • Convert between OpenAI, Anthropic, Gemini, and other supported protocols. Models from the same family are forwarded directly where possible, and conversion can be toggled without restarting. See the FAQ below.
-- 🧰 **MCP Server management and market** • Manually add MCP Servers or install them from the market; edit, search, enable, disable, or remove them; use them across multiple Agent clients; and visit their service websites.
-- 📚 **Skills management and market** • Manually add Skills or install them from the market; import directories or ZIP archives; edit, search, enable, disable, or remove Skills; use them across multiple Agent clients; and visit their service websites.
-- ✂️ **Native text context menus** • Input fields, search boxes, and editors in the main window, MCP Server, and Skills views support undo, redo, cut, copy, paste, and select all using native macOS and Windows menus. About and log views support drag selection, select all, and copy.
-- 🖱️ **Client shortcuts and connection details** • Right-click a client card to open its configuration directory or copy the current local connection's **Base URL** and **Token** for use with other tools.
-- 📝 **Runtime log** • Record each operation and any error messages.
-- 📋 **Request log** • Record Agent clients, providers, models, status codes, tokens, elapsed time, time to first token, request endpoints, and protocol conversion details.
-- 🌍 **Chinese and English** • Both the interface and log output support Chinese and English.
+- 🚀 **One-Click Client Installation** • Supports one-click setup for Codex CLI, Codex Desktop, Claude Code and Claude Desktop.
+- 💡 **Real-Time Status Detection for Multiple Agent Clients** • Automatically detects and displays installation, running and connection status of Agent clients.
+- 🔌 **Isolated Access for Multiple Agent Clients** • Separately manages connection status and gateway routing for the four types of Agent clients.
+- 🔀 **Multi-Provider Management** • Save multiple provider endpoint URLs and API Keys; supports renaming, drag-to-reorder and quick switching.
+- 🔄 **Provider Switching** • Flexible connections between providers and Agent clients. One provider can serve multiple Agent clients, or multiple providers can connect to multiple Agent clients.
+- 📊 **Multi-Provider Usage Statistics** • Tracks request counts and token consumption independently for each provider.
+- 🔐 **Account Mode Toggle** • Switch between local gateway routing mode and official account login mode for Agent clients without logging out; original configurations are automatically restored.
+- 📥 **Gateway Model Fetch & Management** • Fetch available model lists independently per provider, and enable/disable injection of unused or legacy models into Agent clients on a per-provider basis.
+- 🗂️ **Model Injection** • Each Agent client can separately select either the **default model list** or the **gateway model list**, injecting provider models into the client’s model selector for direct use.
+- 🧩 **Local Protocol Conversion** • Supports protocol translation for OpenAI, Anthropic, Gemini and more. Same-family models are forwarded directly by default with a live toggle. See FAQs below for details.
+- 🧰 **MCP Server Management & Marketplace** • Manage local and marketplace MCP Servers: manual addition, marketplace installation, editing, search, toggle, deletion, deployment to multiple target clients, and viewing MCP Server homepage.
+- 📚 **Skills Management & Marketplace** • Manage local and marketplace Skills: manual addition, marketplace installation, import from folder/ZIP, editing, search, toggle, deletion, deployment to multiple target clients, and viewing Skill homepage.
+- 🖱️ **Quick Client Actions & Connection Info** • Right-click the client card to quickly open the Agent client’s config folder, or copy the local Base URL and Token for use with other tools.
+- 📝 **Runtime Logs** • Records operation history and error messages.
+- 📋 **Request Logs** • Logs Agent, provider, model, status code, token usage, latency, time-to-first-token, endpoint and protocol conversion details.
+- 🛡️ **Secure Configuration** • API Keys are encrypted locally. The gateway only listens on the loopback address. No telemetry, ads or behavioral analytics.
+- 🌍 **Dual-Language UI** • Supports Chinese and English interface and log output.
 
 ## Agent client status lights
 

@@ -1,6 +1,6 @@
 # Little-Mungbean
 
-> English • [中文](README_ZH.md) • [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html) • English • [中文](README_ZH.md)
+> English • [中文](README_ZH.md) • [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html)
 
 Little Mungbean • A free, open-source, simple and lightweight AI gateway manager. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
 

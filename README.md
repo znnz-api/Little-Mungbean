@@ -16,17 +16,20 @@ Little Mungbean • A free, open-source, simple and lightweight AI gateway manag
 - **Multi-API Provider Usage Statistics** • Track request count and token usage separately for each API provider.
 - **Multi-Account Management** • Manage multiple accounts, with renaming, drag sorting, and fast switching to log into Agents.
 - **Account Login Switching** • Switch between API gateway routing mode and Agent official account login mode, or switch logins between different accounts. No need to log out of the Agent; original configurations are restored automatically. Account login is not delegated to Little Mungbean. Little Mungbean never stores account passwords — only the account configuration directory is recorded.
-- **Gateway Model Fetch Management** • Fetch available model lists independently for each API provider. Enable or disable injection of infrequently used or legacy models into Agent clients per provider.
-- **Model Injection** • When an Agent connects through an API, the gateway models are added to its model picker automatically.
+- **Gateway Model Fetch Management** • Fetch available model lists independently for each API provider. Enable or disable injection of infrequently used or legacy models into Agents per provider.
+- **Model Injection** • Each Agent can independently select either the Default Model List or Gateway Model List. Inject provider models into the Agent’s model selector for direct use.
 - **Local Protocol Conversion** • Supports protocol conversion for OpenAI, Anthropic, Gemini and more. Same-family models are forwarded directly by default, with live toggle control. See FAQs below for details.
-- **MCP Server Management & Marketplace** • Manage local and marketplace MCP Servers. Supports manual addition, marketplace installation, editing, search, toggle, deletion, deployment to multiple target clients, and visiting MCP Server homepage.
-- **Skills Management & Marketplace** • Manage local and marketplace Skills. Supports manual addition, marketplace installation, importing folders/ZIP archives, editing, search, toggle, deletion, deployment to multiple target clients, and visiting Skill homepage.
+- **MCP Server Management & Marketplace** • Manage local and marketplace MCP Servers. Supports manual addition, marketplace installation, editing, search, toggle, deletion, deployment to multiple target Agents, and visiting MCP Server homepage.
+- **Skills Management & Marketplace** • Manage local and marketplace Skills. Supports manual addition, marketplace installation, importing folders/ZIP archives, editing, search, toggle, deletion, deployment to multiple target Agents, and visiting Skill homepage.
 - **Agent Connection Token** • Little-Mungbean acts as a local API provider, offering a local API endpoint and key (corresponding to the APIs connected by the six Agents), so other local programs can call Little Mungbean’s local gateway API provider.
-- **Third-Party Tool Quick Integration** • Right-click the Agent CLI card to quickly connect T3-Code, Orca and Paseo to the corresponding Agent CLI with one click.
+- **Third-Party Tool Quick Integration** • Right-click the Agent CLI card (Codex CLI, Codex Desktop, Antigravity CLI) to quickly connect T3-Code, Orca and Paseo to the corresponding Agent CLI with one click.
 - **API Usage Ring Chart** • Visually view model request counts, token consumption and cache hits per API provider; or remaining quota and quota reset countdown per account.
 - **Model Request Heatmap** • You can intuitively view model calls, request timestamps and token usage for 1D, 1W, 1M or all periods.
 - **Operation Logs** • Record every operation and error message.
 - **Request Logs** • Log Agent, provider, model, status code, token usage, latency, time-to-first-token, endpoint and protocol conversion details.
+- **Network Proxy** • Little-Mungbean automatically uses the system proxy. Simply enable the system proxy in your proxy software, then use Little-Mungbean.
+Supported proxies: HTTP, HTTPS, SOCKS4/4a, SOCKS5/5h, PAC.
+TUN / VPN: Traffic is handled by the system and proxy software, no separate configuration is required inside Little-Mungbean.
 - **Secure Configuration Protection** • API Keys are encrypted locally. The gateway only listens on the loopback address. No telemetry, ads or behavioral analytics.
 - **Other Features** • Single-file, no installation required, with support for Chinese and English interfaces and log output.
 
@@ -47,12 +50,12 @@ Little Mungbean • A free, open-source, simple and lightweight AI gateway manag
 ## Usage
 
 1. Open Little-Mungbean and enter an endpoint and API Key, or choose a provider preset.
-2. Fetch models and select the model to inject into the Agent client.
-3. Select a client and click **Start • Connect**.
+2. Fetch models and select the model to inject into the Agent.
+3. Select a Agent and click **Start • Connect**.
 
-After changing the endpoint or API Key, click **Restart • Connect**. Little-Mungbean automatically restarts the related client. Protocol conversion can be toggled independently without restarting the client.
+After changing the endpoint or API Key, click **Restart • Connect**. Little-Mungbean automatically restarts the related Agent. Protocol conversion can be toggled independently without restarting the Agent.
 
-Closing the Little-Mungbean window keeps the local gateway running in the system tray. **Exit** stops the gateway. On the next startup, Little-Mungbean restores API connections for clients that are still running with a saved session, using their existing local endpoint.
+Closing the Little-Mungbean window keeps the local gateway running in the system tray. **Exit** stops the gateway. On the next startup, Little-Mungbean restores API connections for  Agents that are still running with a saved session, using their existing local endpoint.
 
 ## Network proxies
 

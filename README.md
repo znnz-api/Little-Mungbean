@@ -1,42 +1,48 @@
 # Little-Mungbean
 
-> [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html) • English • [中文](README_ZH.md)
+> English • [中文](README_ZH.md) • [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html) • English • [中文](README_ZH.md)
 
-Little Mungbean (小绿豆) • A free, open-source, simple and lightweight AI gateway manager. It enables Codex and Claude clients to share a switchable, observable local gateway. Features include multi-AI provider management, model injection/mapping, local protocol conversion, MCP Server and Skills installation & management, usage statistics, query and more...
+Little Mungbean • A free, open-source, simple and lightweight AI gateway manager. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
 
-![Little-Mungbean](imgs/Little-Mungbean-en/png/12345678.png)
+<!-- ![Little-Mungbean](imgs/Little-Mungbean-en/png/12345678.png) -->
+[![Demo Video](assets/demo-poster.png)](https://github.com/znnz-api/Little-Mungbean/releases/download/v1.4/demo.mp4)
 
 ## Features
 
-- 🚀 **One-Click Client Installation** • Supports one-click setup for Codex CLI, Codex Desktop, Claude Code and Claude Desktop.
-- 💡 **Real-Time Status Detection for Multiple Agent Clients** • Automatically detects and displays installation, running and connection status of Agent clients.
-- 🔌 **Isolated Access for Multiple Agent Clients** • Separately manages connection status and gateway routing for the four types of Agent clients.
-- 🔀 **Multi-Provider Management** • Save multiple provider endpoint URLs and API Keys; supports renaming, drag-to-reorder and quick switching.
-- 🔄 **Provider Switching** • Flexible connections between providers and Agent clients. One provider can serve multiple Agent clients, or multiple providers can connect to multiple Agent clients.
-- 📊 **Multi-Provider Usage Statistics** • Tracks request counts and token consumption independently for each provider.
-- 🔐 **Account Mode Toggle** • Switch between local gateway routing mode and official account login mode for Agent clients without logging out; original configurations are automatically restored.
-- 📥 **Gateway Model Fetch & Management** • Fetch available model lists independently per provider, and enable/disable injection of unused or legacy models into Agent clients on a per-provider basis.
-- 🗂️ **Model Injection** • Each Agent client can separately select either the **default model list** or the **gateway model list**, injecting provider models into the client’s model selector for direct use.
-- 🧩 **Local Protocol Conversion** • Supports protocol translation for OpenAI, Anthropic, Gemini and more. Same-family models are forwarded directly by default with a live toggle. See FAQs below for details.
-- 🧰 **MCP Server Management & Marketplace** • Manage local and marketplace MCP Servers: manual addition, marketplace installation, editing, search, toggle, deletion, deployment to multiple target clients, and viewing MCP Server homepage.
-- 📚 **Skills Management & Marketplace** • Manage local and marketplace Skills: manual addition, marketplace installation, import from folder/ZIP, editing, search, toggle, deletion, deployment to multiple target clients, and viewing Skill homepage.
-- 🖱️ **Quick Client Actions & Connection Info** • Right-click the client card to quickly open the Agent client’s config folder, or copy the local Base URL and Token for use with other tools.
-- 📝 **Runtime Logs** • Records operation history and error messages.
-- 📋 **Request Logs** • Logs Agent, provider, model, status code, token usage, latency, time-to-first-token, endpoint and protocol conversion details.
-- 🛡️ **Secure Configuration** • API Keys are encrypted locally. The gateway only listens on the loopback address. No telemetry, ads or behavioral analytics.
-- 🌍 **Dual-Language UI** • Supports Chinese and English interface and log output.
+- **One-Click Multi-Agent Installation** • Supports one-click installation for Codex CLI, Codex Desktop, Claude Code, Claude Desktop, Antigravity CLI, Antigravity Desktop.
+- **Real-Time Multi-Agent Status Detection** • Automatically detects and displays Agent installation, running, connection and login status.
+- **Multi-API Provider Management** • Save endpoint URLs and API Keys for multiple API providers; support renaming, drag sorting and fast connection switching.
+- **Multi-API Provider Switching** • Multiple Agents connect independently. Connections between Agents and API providers can be flexibly switched. One provider can connect to multiple Agents at the same time, or multiple providers can connect to multiple Agents.
+- **Multi-API Provider Usage Statistics** • Track request count and token usage separately for each API provider.
+- **Multi-Account Management** • Manage multiple accounts, with renaming, drag sorting, and fast switching to log into Agents.
+- **Account Login Switching** • Switch between API gateway routing mode and Agent official account login mode, or switch logins between different accounts. No need to log out of the Agent; original configurations are restored automatically. Account login is not delegated to Little Mungbean. Little Mungbean never stores account passwords — only the account configuration directory is recorded.
+- **Gateway Model Fetch Management** • Fetch available model lists independently for each API provider. Enable or disable injection of infrequently used or legacy models into Agent clients per provider.
+- **Model Injection** • When an Agent connects through an API, the gateway models are added to its model picker automatically.
+- **Local Protocol Conversion** • Supports protocol conversion for OpenAI, Anthropic, Gemini and more. Same-family models are forwarded directly by default, with live toggle control. See FAQs below for details.
+- **MCP Server Management & Marketplace** • Manage local and marketplace MCP Servers. Supports manual addition, marketplace installation, editing, search, toggle, deletion, deployment to multiple target clients, and visiting MCP Server homepage.
+- **Skills Management & Marketplace** • Manage local and marketplace Skills. Supports manual addition, marketplace installation, importing folders/ZIP archives, editing, search, toggle, deletion, deployment to multiple target clients, and visiting Skill homepage.
+- **Agent Connection Token** • Little-Mungbean acts as a local API provider, offering a local API endpoint and key (corresponding to the APIs connected by the six Agents), so other local programs can call Little Mungbean’s local gateway API provider.
+- **Third-Party Tool Quick Integration** • Right-click the Agent CLI card to quickly connect T3-Code, Orca and Paseo to the corresponding Agent CLI with one click.
+- **API Usage Ring Chart** • Visually view model request counts, token consumption and cache hits per API provider; or remaining quota and quota reset countdown per account.
+- **Model Request Heatmap** • You can intuitively view model calls, request timestamps and token usage for 1D, 1W, 1M or all periods.
+- **Operation Logs** • Record every operation and error message.
+- **Request Logs** • Log Agent, provider, model, status code, token usage, latency, time-to-first-token, endpoint and protocol conversion details.
+- **Secure Configuration Protection** • API Keys are encrypted locally. The gateway only listens on the loopback address. No telemetry, ads or behavioral analytics.
+- **Other Features** • Single-file, no installation required, with support for Chinese and English interfaces and log output.
 
-## Agent client status lights
+## Agent status indicators
 
-- ⚪ **Gray with ×** • Not installed
-- ⚪ **Gray** • Not running
-- 🔵 **Blue** • Running, not connected to the local gateway
-- 🟢 **Green** • Connected to the local gateway
+- **⚪Gray⊗** • Not installed
+- **⚪Gray** • Not running
+- **🔵Blue** • Running • API not connected • account not logged in
+- **🟢Green** • API connected
+- **🟡Yellow** • Logged-in account
 
-## Provider flow indicators
+## Agent Flow indicator
 
-- ⚫ **Black** • No client is both running and connected to the gateway
-- 🟢 **Green** • Each running, connected client has its own green branch; the input flow is green when at least one branch is green. Moving dots do not represent real-time data transfer.
+- **⚫Black** • Not connected to API • Not logged in • Does not indicate data transmission
+- **🟢Green** • API request in progress • Data transmission in progress...
+- **🟡Yellow** • Logged-in account • Does not indicate data transmission
 
 ## Usage
 
@@ -46,7 +52,7 @@ Little Mungbean (小绿豆) • A free, open-source, simple and lightweight AI g
 
 After changing the endpoint or API Key, click **Restart • Connect**. Little-Mungbean automatically restarts the related client. Protocol conversion can be toggled independently without restarting the client.
 
-Closing the Little-Mungbean window keeps the local gateway running in the system tray. Choose **Exit** to stop the gateway completely. You must click **Start • Connect** again the next time you use a client.
+Closing the Little-Mungbean window keeps the local gateway running in the system tray. **Exit** stops the gateway. On the next startup, Little-Mungbean restores API connections for clients that are still running with a saved session, using their existing local endpoint.
 
 ## Network proxies
 
@@ -56,54 +62,81 @@ Little-Mungbean automatically uses your system proxy for model requests, model l
 - **Custom settings** • Set `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` before starting Little-Mungbean; lowercase names also work. These override the system proxy for the relevant protocol. Use `NO_PROXY` to bypass the proxy for specified addresses. Local gateway connections always bypass proxies.
 - **TUN / VPN** • Routing is handled by your operating system and proxy app; no separate setup in Little-Mungbean is needed.
 
-## Frequently asked questions
+## FAQs
 
-### What is local gateway mode?
+### What is Local API Gateway Mode?
 
-In local gateway mode, an Agent client such as Claude Code or Codex Desktop connects to Little-Mungbean first. Little-Mungbean then forwards requests to the actual AI provider, including official APIs or third-party gateways.
+Agents first connect to Little-Mungbean's local gateway. The gateway then forwards requests to the actual API model providers, including official APIs or third-party API relay services.
 
-The local gateway handles protocol conversion, request routing, provider switching, and API Key management, making it easier for different clients to use different models.
+The Little Mungbean local gateway handles request routing, API provider switching, key management, usage statistics, protocol conversion and more, allowing different Agents to easily call different APIs and models.
 
-### What is account mode?
+### What is Account Mode?
 
-In account mode, the Agent client connects and chats directly through the signed-in official account of the AI provider. Requests do not use Little-Mungbean’s local gateway route.
+In Account Mode, the Agent connects and communicates directly through the logged-in official AI provider account, bypassing Little-Mungbean’s local gateway routing. Account authorization is granted to the Agent, not to Little-Mungbean. Little-Mungbean also does not receive account passwords; it only saves account configurations to support multi-account management and switching.
 
-### What is protocol conversion?
+### What is Protocol Conversion?
 
-Protocol conversion translates the API format used by an Agent client into the format supported by the upstream model service, and converts requests and responses in both directions, including streaming responses.
+Protocol conversion means the AI gateway/proxy automatically translates one API format used by the Agent into another format supported by the upstream model, performing bidirectional transformation for requests and responses, including streaming responses.
 
-The main formats currently involved in local protocol conversion include:
+Local protocol conversion currently supports these main formats:
 
 - OpenAI Chat Completions
 - OpenAI Responses
 - Anthropic Messages
 - Gemini GenerateContent
 
-### When should local protocol conversion be enabled?
+### When should I enable Local Protocol Conversion?
 
-Enable it when you need to use a model from a different model family, for example:
+Enable local protocol conversion when you need to use cross-family models, for example:
 
-- Using Claude, Gemini, or another model family in Codex.
-- Using GPT, Grok, Gemini, or another model family in Claude.
+- Use Claude, Gemini or other model-family models inside Codex.
+- Use GPT, Grok, Gemini or other model-family models inside Claude.
 
-### When should local protocol conversion be disabled?
+### When should I disable Local Protocol Conversion?
 
 - When you do not need cross-family models.
-- When the provider already performs protocol conversion on the server. Disabling local conversion avoids converting the request twice.
-- Grok natively supports OpenAI Responses, so local conversion is usually unnecessary when using Grok in Codex.
+- Disable it if your provider already provides server-side protocol conversion, to avoid duplicate conversion.
+- Grok natively supports OpenAI Responses, so local protocol conversion is usually unnecessary when using Grok in Codex.
 
-### Does the gateway stop when the Little-Mungbean window is closed?
+### What does right‑clicking an Agent to copy the connection address and connection token mean?
 
-No. Closing the window leaves the gateway running in the system tray so connected clients can continue making requests. Choose **Exit** from the tray menu to stop the gateway completely. You must click **Start • Connect** again the next time you use a client.
+Little-Mungbean acts as a local API provider, offering a local API endpoint and key (corresponding to the APIs connected by the six Agents), so other local programs can call Little Mungbean’s local gateway API provider.
+
+### What is Agent CLI? Can I close the CLI window after starting the connection?
+
+- Agent CLI is the terminal command-line version of the Agent. It offers a poor experience when used alone and is typically used with third-party tools.
+- You may close the CLI window after the connection starts. Third-party tool connections and local connection tokens remain valid after closing.
 
 ### Where are API Keys stored?
 
-API Keys are encrypted and stored locally. The gateway listens only on the local loopback address and does not expose a listener on the LAN or public Internet.
+API Keys are encrypted and stored locally on your machine. The gateway only listens on the local loopback address and does not expose the port to LAN or public networks. There is no telemetry, ads or behavioral analytics.
 
-### How can I report a bug?
+### How do I clear the Little-Mungbean configuration directory?
 
-Bug reports: heimen115@gmail.com
+Exit Little Mungbean, then run the command for your terminal. This deletes locally saved API settings, keys, usage statistics, and other data.
+
+**Windows CMD**
+
+```bat
+rd /s /q "%LOCALAPPDATA%\Little-Mungbean"
+```
+
+**Windows PowerShell**
+
+```powershell
+Remove-Item "$env:LOCALAPPDATA\Little-Mungbean" -Recurse -Force
+```
+
+**macOS Terminal**
+
+```sh
+rm -rf "$HOME/Library/Application Support/Little-Mungbean"
+```
+
+### How can I send feedback?
+
+Bug reports and feedback: heimen115@gmail.com
 
 ## License
 
-This project is released under the [Apache License 2.0](LICENSE).
+This project is licensed under [Apache License 2.0](LICENSE).

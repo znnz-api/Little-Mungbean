@@ -27,9 +27,9 @@ Little Mungbean • A free, open-source, simple and lightweight AI gateway manag
 - **Model Request Heatmap** • You can intuitively view model calls, request timestamps and token usage for 1D, 1W, 1M or all periods.
 - **Operation Logs** • Record every operation and error message.
 - **Request Logs** • Log Agent, provider, model, status code, token usage, latency, time-to-first-token, endpoint and protocol conversion details.
-- **Network Proxy** • Little-Mungbean automatically uses the system proxy. Simply enable the system proxy in your proxy software, then use Little-Mungbean.
+<!-- - **Network Proxy** • Little-Mungbean automatically uses the system proxy. Simply enable the system proxy in your proxy software, then use Little-Mungbean.
 Supported proxies: HTTP, HTTPS, SOCKS4/4a, SOCKS5/5h, PAC.
-TUN / VPN: Traffic is handled by the system and proxy software, no separate configuration is required inside Little-Mungbean.
+TUN / VPN: Traffic is handled by the system and proxy software, no separate configuration is required inside Little-Mungbean. -->
 - **Secure Configuration Protection** • API Keys are encrypted locally. The gateway only listens on the loopback address. No telemetry, ads or behavioral analytics.
 - **Other Features** • Single-file, no installation required, with support for Chinese and English interfaces and log output.
 

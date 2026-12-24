@@ -5,7 +5,7 @@
 小绿豆 • Little Mungbean • 一个免费、开源、简单、轻量的 AI 网关管理器，让 Codex、Claude、Antigravity 共享一个可切换、可观测的本地网关，支持多 API 供应商管理、多账号管理、模型注入、本地协议转换、MCP Server 与 Skills 安装与管理、Token 用量统计、账号额度查询等功能...
 
 <!-- ![Little-Mungbean](imgs/Little-Mungbean-zh/png/12345678.png) -->
-[![演示视频](assets/demo-poster-zh.gif)](https://c.networkpe.top/Little-Mungbean.mp4)
+https://github.com/user-attachments/assets/d100e23c-f212-4c81-881f-830bf285dd5c
 
 ## 主要功能
 

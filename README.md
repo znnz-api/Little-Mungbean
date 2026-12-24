@@ -5,7 +5,11 @@
 Little Mungbean • A free, open-source, simple and lightweight AI gateway manager. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
 
 <!-- ![Little-Mungbean](imgs/Little-Mungbean-en/png/12345678.png) -->
-[![Demo Video](assets/demo-poster-en.gif)](https://c.networkpe.top/Little-Mungbean.mp4)
+<!-- [![Demo Video](assets/demo-poster-en.gif)](https://c.networkpe.top/Little-Mungbean.mp4) -->
+<video controls preload="metadata" width="100%">
+  <source src="assets/Little-Mungbean-en-1.mp4" type="video/mp4">
+  Your browser does not support embedded video. [Open the 2K demo](assets/Little-Mungbean-en-1.mp4).
+</video>
 
 ## Features
 

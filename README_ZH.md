@@ -1,4 +1,4 @@
-# Little-Mungbean
+# 小绿豆 • Little-Mungbean
 
 > [English](README.md) • 中文 • [官方网站](https://mungbean.cc/zh/) • [文档](https://mungbean.cc/zh/doc.html)
 

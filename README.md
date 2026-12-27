@@ -9,11 +9,11 @@ Little Mungbean • A free, open-source, simple and lightweight AI Gateway Route
 <!-- https://github.com/user-attachments/assets/d100e23c-f212-4c81-881f-830bf285dd5c -->
 ![Little-Mungbean](assets/demo-poster-en.gif)
 
-- Little Mungbean is a tool similar to CC-Switch / Magpie. It’s built for absolute beginners — no complicated concepts, easy to grasp at a glance.
-- I built it because I struggled with CC-Switch’s cumbersome model mapping workflow. Instead, Little Mungbean injects a full set of models into Agents via standalone APIs, letting you switch models directly inside the Agent with great convenience.
-- It features a clean, compact and highly visual UI. On the main window, you can see everything at a glance: which API an Agent is connected to, which account it’s logged into, Agent runtime status, request status, request logs, token usage statistics and account quota checks.
-- There are no plans to add support for many more Agents in the short term, to keep the app lightweight and simple. I believe the three major Agents are sufficient. It also supports quick integration with third-party tools including T3-Code, Paseo and Orca.
-- Besides, in my opinion, a good application should stay simple: ideally one input box and three buttons at most. Anything more is bloat, haha.
+- Little Mungbean is a product similar to CC-Switch / Magpie, designed purely as a beginner-friendly tool with no complex concepts—even a total novice can understand it at a glance.
+- The reason I built it is that I used to try CC-Switch, and constantly mapping things back and forth gave me a huge headache. Little Mungbean injects an all-in-one set of models into the Agent via a standalone API, letting you switch models directly inside the Agent, which is super convenient.
+- The interface is clean, compact, and highly visual. Right from the main screen, you can see everything at a glance: which API each Agent is connected to, which account is logged in, Agent running status, request status, request logs, token usage stats, and account quota checks.
+- Little Mungbean won't be adding support for more Agents in the short term to avoid getting bloated and complex. I believe the "Big Three" Agents are plenty. It also supports quick integration for third-party tools, including T3-Code, Paseo, and Orca.
+- Also, I believe a good app has to be simple enough: at most one input box and three buttons—anything more than that is garbage, hahaha.
 
 ## Features
 

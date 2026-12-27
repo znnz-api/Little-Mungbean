@@ -4,6 +4,12 @@
 
 小绿豆 • Little Mungbean • 一个免费、开源、简单、轻量的 AI 网关管理器，让 Codex、Claude、Antigravity 共享一个可切换、可观测的本地网关，支持多 API 供应商管理、多账号管理、模型注入、本地协议转换、MCP Server 与 Skills 安装与管理、Token 用量统计、账号额度查询等功能...
 
+- 小绿豆是类似 CC-Switch / Magpie 的产品，纯小白工具，没有复杂概念，菜鸟选手一看秒懂。
+- 开发原因就是本帅以前尝试使用 CC-Switch，映射来映射去，实在头疼。小绿豆采用独立 API 一揽子模型注入 Agent，在 Agent 里直接切换模型，这点非常方便。
+- 小绿豆界面简洁、紧凑、可视化极好，哪个 Agent 连接的哪个 API、登录的哪个账号、Agent 运行状态、请求状态、请求日志、Token 用量统计、账号额度查询、都可在程序主界面一览无余。
+- 小绿豆短期不会加入更多 Agent 支持，避免程序变的臃肿复杂，本帅认为三巨头 Agent 足够了，小绿豆也支持第三方工具快捷接入，包括 T3-Code 、 Paseo 、 Orca。
+- 另外本帅认为一个好的应用程序必须足够简单，最多一个输入框，三个按钮，超过就是垃圾，哈哈哈。
+
 <!-- ![Little-Mungbean](imgs/Little-Mungbean-zh/png/12345678.png) -->
 <!-- [![演示视频](assets/demo-poster-zh.gif)](https://c.networkpe.top/Little-Mungbean.mp4) -->
 <!-- https://github.com/user-attachments/assets/d100e23c-f212-4c81-881f-830bf285dd5c -->

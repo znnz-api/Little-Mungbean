@@ -146,7 +146,7 @@ rm -rf "$HOME/Library/Application Support/Little-Mungbean"
 
 ### 如何反馈问题？
 
-BUG与意见反馈邮箱：[issues]([https://mungbean.cc/zh/](https://github.com/znnz-api/Little-Mungbean/issues)) / heimen115@gmail.com
+BUG与意见反馈邮箱：[issues](https://github.com/znnz-api/Little-Mungbean/issues) / [heimen115@gmail.com](mailto:heimen115@gmail.com)
 
 ## 开源协议
 

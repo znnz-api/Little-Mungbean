@@ -12,7 +12,7 @@ Little Mungbean • A free, open-source, simple and lightweight AI Gateway Route
 - **Little Mungbean** is a tool similar to CC-Switch and Magpie, built specifically for beginners—no complex concepts, just something anyone can pick up and understand at a glance.
 - I built it because I used to try CC-Switch, and constantly mapping things back and forth drove me crazy. Little Mungbean manages each API independently, pulling and injecting its full set of models into your Agent, so you can switch models right inside the Agent. Super convenient.
 - The UI is clean, compact, and super visual. Right from the main screen, you can see everything at a glance: which API each Agent is using, which account is logged in, running status, request status, request logs, token usage, and account quotas.
-- I don't plan to add support for more Agents anytime soon to keep things lightweight and avoid bloat—the "Big Three" are plenty. It also supports quick setup for third-party tools like T3-Code, Paseo, and Orca.
+- Little Mungbean won't be adding support for more Agents anytime soon to keep things lightweight and avoid bloat—your handsome dev here thinks the 'Big Three' Agents are plenty. It also supports quick integration with third-party tools: just right-click an Agent CLI card to quickly hook up T3-Code, Paseo, or Orca.
 - My personal rule: a good app should be simple. One input box and three buttons max—anything more than that is trash, haha.
 
 ## Features

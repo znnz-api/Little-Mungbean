@@ -9,11 +9,11 @@ Little Mungbean • A free, open-source, simple and lightweight AI Gateway Route
 <!-- https://github.com/user-attachments/assets/d100e23c-f212-4c81-881f-830bf285dd5c -->
 ![Little-Mungbean](assets/demo-poster-en.gif)
 
-- Little Mungbean is a product similar to CC-Switch / Magpie, designed purely as a beginner-friendly tool with no complex concepts—even a total novice can understand it at a glance.
-- The reason I built it is that I used to try CC-Switch, and constantly mapping things back and forth gave me a huge headache. Little Mungbean injects an all-in-one set of models into the Agent via a standalone API, letting you switch models directly inside the Agent, which is super convenient.
-- The interface is clean, compact, and highly visual. Right from the main screen, you can see everything at a glance: which API each Agent is connected to, which account is logged in, Agent running status, request status, request logs, token usage stats, and account quota checks.
-- Little Mungbean won't be adding support for more Agents in the short term to avoid getting bloated and complex. I believe the "Big Three" Agents are plenty. It also supports quick integration for third-party tools, including T3-Code, Paseo, and Orca.
-- Also, I believe a good app has to be simple enough: at most one input box and three buttons—anything more than that is garbage, hahaha.
+- **Little Mungbean** is a tool similar to CC-Switch and Magpie, built specifically for beginners—no complex concepts, just something anyone can pick up and understand at a glance.
+- I built it because I used to try CC-Switch, and constantly mapping things back and forth drove me crazy. Little Mungbean manages each API independently, pulling and injecting its full set of models into your Agent, so you can switch models right inside the Agent. Super convenient.
+- The UI is clean, compact, and super visual. Right from the main screen, you can see everything at a glance: which API each Agent is using, which account is logged in, running status, request status, request logs, token usage, and account quotas.
+- I don't plan to add support for more Agents anytime soon to keep things lightweight and avoid bloat—the "Big Three" are plenty. It also supports quick setup for third-party tools like T3-Code, Paseo, and Orca.
+- My personal rule: a good app should be simple. One input box and three buttons max—anything more than that is trash, haha.
 
 ## Features
 

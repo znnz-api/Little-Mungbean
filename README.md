@@ -2,7 +2,7 @@
 
 > English • [中文](README_ZH.md) • [Official website](https://mungbean.cc/en/) • [Documentation](https://mungbean.cc/en/doc.html)
 
-Little Mungbean • A free, open-source, simple and lightweight AI Gateway Router. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
+Little Mungbean • A free, open-source, simple and lightweight AI Gateway Router Manager. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
 
 <!-- ![Little-Mungbean](imgs/Little-Mungbean-en/png/12345678.png) -->
 <!-- [![Demo Video](assets/demo-poster-en.gif)](https://c.networkpe.top/Little-Mungbean.mp4) -->

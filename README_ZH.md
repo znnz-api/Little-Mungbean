@@ -15,7 +15,7 @@
 - 小绿豆短期不会加入更多 Agent 支持，避免程序变的臃肿复杂，快如雄鹰的作者认为三巨头 Agent 足够了，小绿豆也支持第三方工具快捷接入，右击Agent CLI 卡片可快捷接入 T3-Code 、 Paseo 、 Orca。
 - 就这样被坏人打败了吗？[LINUX DO](https://linux.do/) 有一些天生坏种，平庸之恶，谁举报的，本帅就草泥马比，大家一起草泥马比，哈哈哈，天天草泥马比，来这里 [小绿豆 • CC Switch • Magpie • 综合对比](https://mungbean.cc/zh/Little-Mungbean%E2%80%A2CC-Switch%E2%80%A2Magpie%E2%80%A2Comprehensive-Comparison.html) 举报看看呀？
 - 傻逼 [LINUX DO](https://linux.do/) 审核员，我也操你妈逼，有没有原则呀？你麻痹那些傻逼坏人是你亲爹呀？举报你就删？我操你妈逼。
-- 傻逼 [LINUX DO](https://linux.do/) 全是傻屌，整天在那佬佬佬...佬尼玛逼呀，我操傻逼 [LINUX DO](https://linux.do/) 全体沙雕的亲娘的比，狗操的们，老子超雄体已激活，纷争开始了。
+- 傻逼 [LINUX DO](https://linux.do/) 全是傻屌，整天在那佬佬佬...佬尼玛逼呀，傻逼 [LINUX DO](https://linux.do/) 全体沙雕(除本帅)的亲娘的比，狗操的们，老子超雄体已激活，纷争开始了。
 
 ## 主要功能
 

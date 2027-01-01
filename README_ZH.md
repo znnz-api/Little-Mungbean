@@ -1,6 +1,6 @@
 # 小绿豆 • Little-Mungbean
 
-> [English](README.md) • 中文 • [官方网站](https://mungbean.cc/zh/) • [文档](https://mungbean.cc/zh/doc.html)
+> [English](README.md) • 中文 • [官方网站](https://mungbean.cc/zh/) • [文档](https://mungbean.cc/zh/doc.html)  •  [LINUX DO](https://linux.do/)
 
 小绿豆 • Little Mungbean • 一个免费、开源、简单、轻量的 AI 网关路由管理器，让 Codex、Claude、Antigravity 共享一个可切换、可观测的本地网关，支持多 API 供应商管理、多账号管理、模型注入、本地协议转换、MCP Server 与 Skills 安装与管理、Token 用量统计、账号额度查询等功能...
 

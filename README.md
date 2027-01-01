@@ -146,7 +146,7 @@ rm -rf "$HOME/Library/Application Support/Little-Mungbean"
 
 ### How can I send feedback?
 
-Bug reports and feedback: [issues](https://github.com/znnz-api/Little-Mungbean/issues) / [heimen115@gmail.com](mailto:heimen115@gmail.com)
+Bug reports and feedback: [issues](https://github.com/znnz-api/Little-Mungbean/issues) 
 
 ## License
 

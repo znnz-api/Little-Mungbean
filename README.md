@@ -1,6 +1,6 @@
 # Little-Mungbean
 
-> English  •  [中文](README_ZH.md)  •  [Official website](https://mungbean.cc/en/)  •  [Documentation](https://mungbean.cc/en/doc.html)  •  [LINUX DO](https://linux.do/)
+> English  •  [中文](README_ZH.md)  •  [Official website](https://mungbean.cc/en/)  •  [Documentation](https://mungbean.cc/en/doc.html)  •  [LINUX DO]([https://linux.do/](https://mungbean.cc/zh/Little-Mungbean%E2%80%A2CC-Switch%E2%80%A2Magpie%E2%80%A2Comprehensive-Comparison.html))
 
 Little Mungbean • A free, open-source, simple and lightweight AI Gateway Router Manager. It allows Codex, Claude and Antigravity to share a switchable, observable local gateway. It supports multi-API provider management, multi-account management, model injection, local protocol conversion, MCP Server & Skills installation and management, Token usage statistics, account quota queries, and more...
 
